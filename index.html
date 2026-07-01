@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chez IT · Digital Enterprise Suite</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ----------------------------------------------
+       LEDGERLINE · design tokens (extended)
+    ------------------------------------------------ */
+    :root{
+      --ink:        #0F1613;
+      --ink-2:      #141F1A;
+      --ink-3:      #1B2822;
+      --line:       #2B3B33;
+      --paper:      #F3EEE1;
+      --paper-dim:  #DCD5C2;
+      --ink-text:   #EDEAE0;
+      --ink-muted:  #93A199;
+      --copper:     #C9793D;
+      --copper-hi:  #E2924F;
+      --teal:       #4FA98A;
+      --red:        #C4573F;
+      --amber:      #D9A441;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 18px;
+      --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 10px 30px rgba(0,0,0,0.35);
+    }
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      background: var(--ink);
+      color: var(--ink-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{ color:inherit; text-decoration:none; }
+    ul{ list-style:none; }
+    button{ font-family:inherit; cursor:pointer; }
+    h1,h2,h3{ font-family:var(--font-display); font-weight:600; margin:0; }
+    p{ margin:0; }
+    img{ max-width:100%; display:block; }
+    :focus-visible{ outline:2px solid var(--copper-hi); outline-offset:2px; }
+
+    .folio{
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--copper);
+      display:block;
+      margin-bottom: 10px;
+    }
+    /* buttons & inputs */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:13px 24px;
+      border-radius:var(--radius-sm);
+      font-weight:600;
+      font-size:14.5px;
+      border:1px solid transparent;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .btn:active{ transform:translateY(1px); }
+    .btn--primary{ background:var(--copper); color:#1A0F07; }
+    .btn--primary:hover{ background:var(--copper-hi); }
+    .btn--outline{ border-color:var(--line); color:var(--ink-text); }
+    .btn--outline:hover{ border-color:var(--copper); color:var(--copper-hi); }
+    .btn--ghost{ color:var(--ink-text); border:1px solid var(--line); }
+    .btn--ghost:hover{ border-color:var(--copper); }
+    .btn--sm{ padding:9px 16px; font-size:13.5px; }
+    .btn--block{ width:100%; }
+
+    .input{
+      background:var(--ink);
+      border:1px solid var(--line);
+      color:var(--ink-text);
+      padding:11px 14px;
+      border-radius:var(--radius-sm);
+      font-family:var(--font-body);
+      font-size:14px;
+      width:100%;
+    }
+    .input::placeholder{ color:var(--ink-muted); }
+    .input:focus{ border-color:var(--copper); }
+
+    /* ---------- TOP NAV ---------- */
+    .topnav{
+      position:sticky; top:0; z-index:40;
+      background:rgba(15,22,19,0.85);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .topnav__inner{
+      max-width:1280px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 28px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:8px;
+      font-family:var(--font-display); font-size:20px; font-weight:600;
+    }
+    .brand__mark{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:28px; height:28px; border-radius:6px;
+      background:var(--copper); color:#1A0F07;
+      font-family:var(--font-display); font-size:16px;
+    }
+    .topnav__links{ display:flex; gap:32px; }
+    .topnav__links a{ font-size:14px; color:var(--ink-muted); }
+    .topnav__links a:hover{ color:var(--ink-text); }
+    .topnav__cta{ padding:9px 18px; }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      max-width:1280px; margin:0 auto;
+      padding:80px 28px 60px;
+      position:relative;
+    }
+    .hero__inner{ max-width:660px; }
+    .eyebrow{
+      font-family:var(--font-mono); font-size:12.5px; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--teal); margin-bottom:22px;
+    }
+    .hero__headline{
+      font-size:clamp(38px,5.2vw,68px);
+      line-height:1.04;
+      letter-spacing:-0.01em;
+    }
+    .hero__headline em{ font-style:italic; color:var(--copper-hi); }
+    .hero__sub{
+      margin-top:26px;
+      font-size:17px;
+      color:var(--ink-muted);
+      max-width:520px;
+    }
+    .hero__actions{ display:flex; gap:14px; margin-top:36px; }
+
+    .ledger-tape{
+      position:absolute; top:40px; right:28px;
+      width:300px; height:460px;
+      overflow:hidden;
+      border-radius:var(--radius-lg);
+      background:var(--paper);
+      box-shadow:var(--shadow-card);
+      transform:rotate(2.2deg);
+    }
+    .ledger-tape::before{
+      content:""; position:absolute; inset:0;
+      background-image:repeating-linear-gradient(to bottom, transparent, transparent 39px, rgba(15,22,19,0.08) 40px);
+      pointer-events:none; z-index:2;
+    }
+    .ledger-tape::after{
+      content:""; position:absolute; left:0; right:0; top:0; height:60px;
+      background:linear-gradient(to bottom, var(--paper), transparent);
+      z-index:3;
+    }
+    .ledger-tape__track{
+      display:flex; flex-direction:column;
+      animation:tape-scroll 22s linear infinite;
+    }
+    .tape-line{
+      font-family:var(--font-mono);
+      font-size:12.5px;
+      color:#3A342A;
+      padding:0 20px;
+      height:40px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      border-bottom:1px dashed rgba(15,22,19,0.15);
+    }
+    .tape-line__amt--in{ color:#2C6E51; }
+    .tape-line__amt--out{ color:#A8462F; }
+    @keyframes tape-scroll{
+      from{ transform:translateY(0); }
+      to{ transform:translateY(-50%); }
+    }
+    @media (max-width:980px){ .ledger-tape{ display:none; } }
+
+    /* ---------- FEATURES ---------- */
+    .features{
+      max-width:1280px; margin:20px auto 0; padding:64px 28px;
+      border-top:1px solid var(--line);
+    }
+    .features__head{ max-width:600px; margin-bottom:48px; }
+    .features__head h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:14px; }
+    .features__head p{ color:var(--ink-muted); font-size:15.5px; }
+
+    .features__grid{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    }
+    .feature-card{
+      background:var(--ink-2);
+      border:1px solid var(--line);
+      border-radius:var(--radius-md);
+      padding:28px 24px;
+      transition:border-color .2s ease, transform .2s ease;
+    }
+    .feature-card:hover{ border-color:var(--copper); transform:translateY(-3px); }
+    .feature-card__index{
+      font-family:var(--font-mono);
+      display:inline-flex; align-items:center; justify-content:center;
+      width:30px; height:30px; border-radius:50%;
+      border:1px solid var(--line);
+      color:var(--copper-hi);
+      font-size:13px; margin-bottom:18px;
+    }
+    .feature-card h3{ font-size:19px; margin-bottom:10px; }
+    .feature-card p{ color:var(--ink-muted); font-size:14.5px; }
+    @media (max-width:860px){ .features__grid{ grid-template-columns:1fr; } }
+
+    /* ---------- APP ---------- */
+    .app{
+      max-width:1280px; margin:0 auto; padding:64px 28px 96px;
+      border-top:1px solid var(--line);
+    }
+    .app__head{ max-width:600px; margin-bottom:34px; }
+    .app__head h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:12px; }
+    .app__head p{ color:var(--ink-muted); font-size:15.5px; }
+
+    .app__shell{
+      display:grid;
+      grid-template-columns:240px 1fr;
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+      background:var(--ink-2);
+      box-shadow:var(--shadow-card);
+      min-height:600px;
+    }
+    .app__sidebar{
+      background:var(--ink);
+      border-right:1px solid var(--line);
+      padding:24px 18px;
+      display:flex; flex-direction:column;
+    }
+    .app__profile{
+      display:flex; align-items:center; gap:10px;
+      padding-bottom:22px; border-bottom:1px solid var(--line); margin-bottom:18px;
+    }
+    .app__avatar{
+      width:36px; height:36px; border-radius:50%;
+      background:var(--copper); color:#1A0F07;
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-mono); font-size:13px; font-weight:600;
+      flex-shrink:0;
+    }
+    .app__profile-name{ font-size:14px; font-weight:600; }
+    .app__profile-role{ font-size:12.5px; color:var(--ink-muted); }
+
+    .app__nav{ display:flex; flex-direction:column; gap:4px; flex:1; }
+    .app__nav-item{
+      display:flex; align-items:center; gap:10px;
+      background:none; border:none; color:var(--ink-muted);
+      text-align:left; padding:11px 12px; border-radius:var(--radius-sm);
+      font-size:14px; font-weight:500;
+      transition:background .15s, color .15s;
+    }
+    .app__nav-num{ font-family:var(--font-mono); font-size:11px; color:var(--ink-muted); }
+    .app__nav-item:hover{ background:var(--ink-3); color:var(--ink-text); }
+    .app__nav-item.is-active{ background:var(--ink-3); color:var(--copper-hi); }
+    .app__nav-item.is-active .app__nav-num{ color:var(--copper-hi); }
+
+    .app__sidebar-foot{ padding-top:18px; border-top:1px solid var(--line); }
+    .app__sidebar-foot p{ font-size:11.5px; color:var(--ink-muted); }
+    .app__sidebar-time{ font-family:var(--font-mono); color:var(--ink-text) !important; font-size:13px !important; margin-top:4px; }
+
+    .app__main{ padding:30px 30px 40px; }
+    .view{ display:none; }
+    .view.is-active{ display:block; animation:view-in .3s ease; }
+    @keyframes view-in{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+
+    .view__toolbar{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      margin-bottom:20px;
+    }
+    .view__toolbar .input{ max-width:340px; }
+
+    .stat-row{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+      margin-bottom:26px;
+    }
+    .stat-card{
+      background:var(--ink-3); border:1px solid var(--line); border-radius:var(--radius-md);
+      padding:18px;
+    }
+    .stat-card__label{ font-size:12.5px; color:var(--ink-muted); margin-bottom:10px; }
+    .stat-card__value{ font-family:var(--font-mono); font-size:24px; color:var(--ink-text); }
+    .stat-card__delta{ font-size:12px; color:var(--ink-muted); margin-top:8px; }
+    .stat-card__delta--up{ color:var(--teal); }
+    .stat-card__delta--down{ color:var(--teal); }
+    @media (max-width:700px){ .stat-row{ grid-template-columns:repeat(2,1fr); } }
+
+    .panel-row{ display:grid; grid-template-columns:1.6fr 1fr; gap:16px; }
+    .panel{ background:var(--ink-3); border:1px solid var(--line); border-radius:var(--radius-md); padding:18px; }
+    .panel__head{ margin-bottom:12px; }
+    .panel__head h3{ font-size:15.5px; font-weight:600; font-family:var(--font-body); }
+    .panel__head--split{ display:flex; align-items:center; justify-content:space-between; }
+
+    .entry-list{ display:flex; flex-direction:column; }
+    .entry-list li{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:11px 0; border-bottom:1px solid var(--line); font-size:13.5px;
+    }
+    .entry-list li:last-child{ border-bottom:none; }
+    .entry-list .entry__who{ color:var(--ink-text); font-weight:500; }
+    .entry-list .entry__what{ color:var(--ink-muted); font-size:12.5px; }
+    .entry-list .entry__amt{ font-family:var(--font-mono); }
+
+    .due-list li{
+      padding:10px 0; border-bottom:1px solid var(--line);
+      font-size:13px; display:flex; justify-content:space-between;
+    }
+    .due-list li:last-child{ border-bottom:none; }
+    .due-list .due__amt{ font-family:var(--font-mono); color:var(--amber); }
+
+    .task-list{ display:flex; flex-direction:column; }
+    .task-list li{
+      display:flex; align-items:flex-start; gap:10px;
+      padding:11px 0; border-bottom:1px solid var(--line); font-size:13.5px;
+    }
+    .task-list li:last-child{ border-bottom:none; }
+    .task-list input[type="checkbox"]{ margin-top:3px; width:15px; height:15px; accent-color:var(--copper); flex-shrink:0; }
+    .task-list .task__title{ color:var(--ink-text); }
+    .task-list .task__due{ display:block; font-size:11.5px; color:var(--ink-muted); margin-top:2px; }
+    .task-list li.is-done .task__title{ color:var(--ink-muted); text-decoration:line-through; }
+
+    .timeline{ display:flex; flex-direction:column; }
+    .timeline li{
+      position:relative; padding:0 0 16px 18px; font-size:12.5px; color:var(--ink-muted);
+      border-left:1px solid var(--line);
+    }
+    .timeline li:last-child{ padding-bottom:0; }
+    .timeline li::before{
+      content:""; position:absolute; left:-4.5px; top:2px;
+      width:8px; height:8px; border-radius:50%; background:var(--copper);
+    }
+    .timeline .timeline__who{ color:var(--ink-text); font-weight:500; }
+
+    @media (max-width:900px){ .panel-row{ grid-template-columns:1fr; } }
+
+    .segmented{ display:flex; gap:4px; background:var(--ink-3); border:1px solid var(--line); border-radius:var(--radius-sm); padding:4px; }
+    .segmented__btn{
+      background:none; border:none; color:var(--ink-muted);
+      font-size:13px; padding:7px 14px; border-radius:5px;
+    }
+    .segmented__btn.is-active{ background:var(--copper); color:#1A0F07; font-weight:600; }
+
+    .table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius-md); }
+    .data-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+    .data-table thead th{
+      text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+      color:var(--ink-muted); font-weight:500; font-family:var(--font-mono);
+      padding:12px 16px; background:var(--ink-3); border-bottom:1px solid var(--line);
+    }
+    .data-table tbody td{ padding:13px 16px; border-bottom:1px solid var(--line); vertical-align:middle; }
+    .data-table tbody tr:last-child td{ border-bottom:none; }
+    .data-table tbody tr:hover{ background:rgba(201,121,61,0.06); }
+    .data-table tbody tr.is-clickable{ cursor:pointer; }
+    .cell-primary{ color:var(--ink-text); font-weight:500; }
+    .cell-mono{ font-family:var(--font-mono); }
+
+    .tag{
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:11.5px; padding:4px 10px; border-radius:20px;
+      font-family:var(--font-mono);
+    }
+    .tag--lead{ background:rgba(217,164,65,0.15); color:var(--amber); }
+    .tag--active{ background:rgba(79,169,138,0.15); color:var(--teal); }
+    .tag--churn{ background:rgba(196,87,63,0.15); color:var(--red); }
+
+    .status{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-family:var(--font-mono); }
+    .status::before{ content:""; width:7px; height:7px; border-radius:50%; }
+    .status--paid::before{ background:var(--teal); }
+    .status--paid{ color:var(--teal); }
+    .status--pending::before{ background:var(--amber); }
+    .status--pending{ color:var(--amber); }
+    .status--overdue::before{ background:var(--red); }
+    .status--overdue{ color:var(--red); }
+
+    /* kanban */
+    .pipeline-total{ font-family:var(--font-mono); font-size:14px; color:var(--ink-muted); }
+    .pipeline-total strong{ color:var(--copper-hi); }
+    .kanban{
+      display:grid; grid-template-columns:repeat(4,minmax(220px,1fr)); gap:14px;
+      overflow-x:auto; padding-bottom:6px;
+    }
+    .kanban__col{
+      background:var(--ink-3); border:1px solid var(--line); border-radius:var(--radius-md);
+      padding:12px; min-height:320px; display:flex; flex-direction:column;
+      transition:background .15s, border-color .15s;
+    }
+    .kanban__col.is-dragover{ border-color:var(--copper); background:rgba(201,121,61,0.08); }
+    .kanban__col-head{
+      display:flex; align-items:center; justify-content:space-between;
+      font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+      color:var(--ink-muted); padding:4px 4px 12px;
+    }
+    .kanban__count{ background:var(--ink); border:1px solid var(--line); border-radius:20px; padding:1px 8px; font-size:11px; }
+    .kanban__cards{ display:flex; flex-direction:column; gap:8px; flex:1; }
+    .kanban__card{
+      background:var(--ink); border:1px solid var(--line); border-radius:var(--radius-sm);
+      padding:12px; cursor:grab; transition:border-color .15s, transform .15s;
+    }
+    .kanban__card:hover{ border-color:var(--copper); }
+    .kanban__card.is-dragging{ opacity:0.4; }
+    .kanban__card-name{ font-size:13.5px; color:var(--ink-text); font-weight:500; margin-bottom:6px; }
+    .kanban__card-amt{ font-family:var(--font-mono); font-size:12.5px; color:var(--copper-hi); }
+    .kanban__card-owner{ font-size:11.5px; color:var(--ink-muted); margin-top:6px; }
+    @media (max-width:900px){ .kanban{ grid-template-columns:1fr; } }
+
+    /* reports */
+    .bar-chart{ display:flex; align-items:flex-end; gap:14px; height:200px; padding-top:10px; }
+    .bar-chart__col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+    .bar-chart__bar{ width:100%; max-width:44px; border-radius:6px 6px 3px 3px; background:linear-gradient(to top, var(--copper), var(--copper-hi)); }
+    .bar-chart__label{ margin-top:8px; font-size:11.5px; color:var(--ink-muted); font-family:var(--font-mono); }
+    .bar-chart__value{ font-size:11px; color:var(--ink-text); font-family:var(--font-mono); margin-bottom:6px; }
+
+    .method-list li, .rank-list li{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 0; border-bottom:1px solid var(--line); font-size:13px;
+    }
+    .method-list li:last-child, .rank-list li:last-child{ border-bottom:none; }
+    .method-list .method__bar-track{ flex:1; height:6px; background:var(--ink); border-radius:4px; margin:0 10px; overflow:hidden; }
+    .method-list .method__bar-fill{ height:100%; background:var(--teal); border-radius:4px; }
+    .rank-list .rank__idx{ font-family:var(--font-mono); color:var(--ink-muted); margin-right:10px; }
+    .rank-list .rank__amt{ font-family:var(--font-mono); color:var(--ink-text); }
+
+    /* pricing */
+    .pricing{ max-width:1280px; margin:0 auto; padding:64px 28px 96px; border-top:1px solid var(--line); }
+    .pricing__head{ margin-bottom:40px; }
+    .pricing__head h2{ font-size:clamp(28px,3.4vw,40px); }
+    .pricing__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .price-card{
+      background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius-md);
+      padding:30px 26px; position:relative; display:flex; flex-direction:column;
+    }
+    .price-card--featured{ border-color:var(--copper); background:var(--ink-3); }
+    .price-card__badge{
+      position:absolute; top:-12px; right:24px;
+      background:var(--copper); color:#1A0F07; font-size:11px; font-weight:600;
+      padding:4px 12px; border-radius:20px; font-family:var(--font-mono);
+    }
+    .price-card h3{ font-size:18px; margin-bottom:14px; }
+    .price-card__price{ font-family:var(--font-mono); font-size:30px; color:var(--ink-text); margin-bottom:8px; }
+    .price-card__price span{ font-size:13px; color:var(--ink-muted); }
+    .price-card__desc{ color:var(--ink-muted); font-size:13.5px; margin-bottom:20px; }
+    .price-card ul{ margin-bottom:26px; flex:1; }
+    .price-card li{ font-size:13.5px; color:var(--ink-text); padding:8px 0; border-top:1px solid var(--line); }
+    .price-card li:first-child{ border-top:none; }
+    @media (max-width:860px){ .pricing__grid{ grid-template-columns:1fr; } }
+
+    /* footer */
+    .site-footer{ border-top:1px solid var(--line); }
+    .site-footer__inner{
+      max-width:1280px; margin:0 auto; padding:32px 28px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    }
+    .brand--footer{ font-size:15px; }
+    .site-footer p{ color:var(--ink-muted); font-size:13px; }
+
+    /* chatbot */
+    .chatbot{ position:fixed; right:22px; bottom:22px; z-index:100; }
+    .chatbot__toggle{
+      width:56px; height:56px; border-radius:50%;
+      background:var(--copper); border:none; color:#1A0F07;
+      font-size:22px; box-shadow:0 8px 24px rgba(0,0,0,0.4);
+      display:flex; align-items:center; justify-content:center;
+      transition:transform .2s;
+    }
+    .chatbot__toggle:hover{ transform:scale(1.06); }
+    .chatbot__panel{
+      position:absolute; right:0; bottom:72px;
+      width:340px; max-width:calc(100vw - 40px);
+      background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-card);
+      display:flex; flex-direction:column;
+      opacity:0; transform:translateY(12px) scale(0.98);
+      pointer-events:none;
+      transition:opacity .18s, transform .18s;
+      overflow:hidden;
+    }
+    .chatbot.is-open .chatbot__panel{ opacity:1; transform:none; pointer-events:auto; }
+    .chatbot__head{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 18px; border-bottom:1px solid var(--line);
+      background:var(--ink-3);
+    }
+    .chatbot__title{ font-size:14.5px; font-weight:600; }
+    .chatbot__status{ font-size:12px; color:var(--ink-muted); display:flex; align-items:center; gap:6px; margin-top:3px; }
+    .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); display:inline-block; }
+    .chatbot__close{ background:none; border:none; color:var(--ink-muted); font-size:14px; }
+    .chatbot__close:hover{ color:var(--ink-text); }
+    .chatbot__body{ padding:16px 18px; display:flex; flex-direction:column; gap:10px; max-height:320px; min-height:180px; overflow-y:auto; }
+    .msg{ font-size:13.5px; line-height:1.5; padding:10px 13px; border-radius:12px; max-width:88%; }
+    .msg--bot{ background:var(--ink-3); color:var(--ink-text); border-bottom-left-radius:4px; align-self:flex-start; }
+    .msg--user{ background:var(--copper); color:#1A0F07; border-bottom-right-radius:4px; align-self:flex-end; }
+    .chatbot__quick{ display:flex; flex-wrap:wrap; gap:6px; padding:0 18px 12px; }
+    .chip{ background:var(--ink-3); border:1px solid var(--line); color:var(--ink-muted); font-size:12px; padding:7px 11px; border-radius:20px; }
+    .chip:hover{ border-color:var(--copper); color:var(--copper-hi); }
+    .chatbot__input-row{ display:flex; gap:8px; padding:14px 18px; border-top:1px solid var(--line); }
+    .chatbot__input-row .input{ font-size:13.5px; }
+    @media (max-width:480px){ .chatbot__panel{ width:calc(100vw - 32px); right:-6px; } }
+
+    /* drawers */
+    .drawer{ position:fixed; inset:0; z-index:200; pointer-events:none; }
+    .drawer__scrim{ position:absolute; inset:0; background:rgba(6,10,8,0.6); opacity:0; transition:opacity .2s; }
+    .drawer__panel{
+      position:absolute; top:0; right:0; height:100%;
+      width:420px; max-width:calc(100vw - 24px);
+      background:var(--ink-2); border-left:1px solid var(--line);
+      box-shadow:-20px 0 50px rgba(0,0,0,0.4);
+      transform:translateX(100%);
+      transition:transform .25s;
+      display:flex; flex-direction:column;
+    }
+    .drawer__panel--narrow{ width:380px; }
+    .drawer.is-open{ pointer-events:auto; }
+    .drawer.is-open .drawer__scrim{ opacity:1; }
+    .drawer.is-open .drawer__panel{ transform:translateX(0); }
+    .drawer__head{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      padding:22px 24px; border-bottom:1px solid var(--line);
+    }
+    .drawer__head h3{ font-size:20px; }
+    .drawer__body{ padding:22px 24px; overflow-y:auto; flex:1; }
+    .drawer__meta{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:26px; }
+    .drawer__meta-label{ font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); font-family:var(--font-mono); margin-bottom:4px; }
+    .drawer__meta > div p:last-child{ font-size:14px; color:var(--ink-text); }
+    .drawer__section{ padding-top:20px; border-top:1px solid var(--line); margin-top:20px; }
+    .drawer__section:first-of-type{ border-top:none; margin-top:0; padding-top:0; }
+    .drawer__section h4{ font-family:var(--font-body); font-size:13.5px; font-weight:600; color:var(--ink-text); margin-bottom:12px; }
+    .mini-list li{ padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; display:flex; justify-content:space-between; gap:10px; color:var(--ink-muted); }
+    .mini-list li:last-child{ border-bottom:none; }
+    .mini-list .mini-list__primary{ color:var(--ink-text); }
+    .drawer__note-form{ display:flex; gap:8px; margin-top:12px; }
+    .line-items{ width:100%; border-collapse:collapse; margin-bottom:14px; }
+    .line-items td{ padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; }
+    .line-items td:last-child{ text-align:right; font-family:var(--font-mono); color:var(--ink-text); }
+    .line-items__totals{ display:flex; flex-direction:column; gap:6px; align-items:flex-end; font-size:13px; }
+    .line-items__totals .total-row{ display:flex; justify-content:space-between; width:100%; max-width:220px; color:var(--ink-muted); }
+    .line-items__totals .total-row.grand{ color:var(--ink-text); font-weight:600; border-top:1px solid var(--line); padding-top:8px; margin-top:2px; }
+    .line-items__totals .total-row span:last-child{ font-family:var(--font-mono); }
+    .drawer__actions{ display:flex; gap:10px; }
+    .hint{ margin-top:10px; font-size:12.5px; color:var(--ink-muted); }
+    .view__toolbar--wrap{ flex-wrap:wrap; row-gap:10px; }
+    .stat-row--billing{ margin-bottom:20px; }
+    .panel-row--reports{ align-items:stretch; }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOP NAV ===== -->
+<header class="topnav">
+  <div class="topnav__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark">⌘</span>
+      <span class="brand__name">Chez IT</span>
+    </a>
+    <nav class="topnav__links">
+      <a href="#product">Solutions</a>
+      <a href="#app">Open Suite</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn--ghost topnav__cta" href="#app">Sign in</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero__inner">
+    <p class="eyebrow">CRM · Billing · Support — enterprise ready</p>
+    <h1 class="hero__headline">
+      Digital marketing,<br>
+      <em>one platform.</em>
+    </h1>
+    <p class="hero__sub">
+      Chez IT Solutions brings together your client relationships, billing, and support 
+      in a single ledger. Designed for agencies and digital enterprises.
+    </p>
+    <div class="hero__actions">
+      <a href="#app" class="btn btn--primary">Open the suite</a>
+      <a href="#product" class="btn btn--outline">See features</a>
+    </div>
+  </div>
+  <div class="ledger-tape" aria-hidden="true">
+    <div class="ledger-tape__track" id="ledgerTrack"></div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="product">
+  <div class="features__head">
+    <span class="folio">Enterprise suite</span>
+    <h2>Three pillars, one ledger</h2>
+    <p>CRM, invoicing, and support are unified in the same customer record. No more reconciliation.</p>
+  </div>
+  <div class="features__grid">
+    <article class="feature-card">
+      <span class="feature-card__index">A</span>
+      <h3>Client CRM</h3>
+      <p>Track every account, deal stage, and interaction. Know who needs attention — not just an invoice.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-card__index">B</span>
+      <h3>Billing &amp; collections</h3>
+      <p>Raise invoices, monitor payments, and automate overdue reminders — all from the same client view.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-card__index">C</span>
+      <h3>Support assistant</h3>
+      <p>An AI chat assistant lives on every page. It can check invoices, open tickets, or escalate to a human.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== APP SHELL ===== -->
+<section class="app" id="app">
+  <div class="app__head">
+    <span class="folio">Live demo</span>
+    <h2>The enterprise suite</h2>
+    <p>Sample data, real interactions. Switch between CRM, pipeline, billing, and reports.</p>
+  </div>
+
+  <div class="app__shell">
+    <!-- Sidebar -->
+    <aside class="app__sidebar">
+      <div class="app__profile">
+        <div class="app__avatar">SK</div>
+        <div>
+          <p class="app__profile-name">Samir Kapoor</p>
+          <p class="app__profile-role">Head of Operations</p>
+        </div>
+      </div>
+      <nav class="app__nav">
+        <button class="app__nav-item is-active" data-view="overview"><span class="app__nav-num">01</span> Overview</button>
+        <button class="app__nav-item" data-view="crm"><span class="app__nav-num">02</span> CRM</button>
+        <button class="app__nav-item" data-view="pipeline"><span class="app__nav-num">03</span> Pipeline</button>
+        <button class="app__nav-item" data-view="billing"><span class="app__nav-num">04</span> Billing</button>
+        <button class="app__nav-item" data-view="reports"><span class="app__nav-num">05</span> Reports</button>
+      </nav>
+      <div class="app__sidebar-foot">
+        <p>Ledger closed at</p>
+        <p class="app__sidebar-time" id="clockTime">—</p>
+      </div>
+    </aside>
+
+    <!-- Main panel -->
+    <div class="app__main">
+
+      <!-- OVERVIEW -->
+      <section class="view is-active" data-view="overview">
+        <div class="stat-row">
+          <div class="stat-card"><p class="stat-card__label">Outstanding balance</p><p class="stat-card__value">₹6,82,400</p><p class="stat-card__delta stat-card__delta--down">↓ 4.1% vs last month</p></div>
+          <div class="stat-card"><p class="stat-card__label">Active clients</p><p class="stat-card__value">48</p><p class="stat-card__delta stat-card__delta--up">↑ 7 new this month</p></div>
+          <div class="stat-card"><p class="stat-card__label">Open tickets</p><p class="stat-card__value">5</p><p class="stat-card__delta">2 waiting on us</p></div>
+          <div class="stat-card"><p class="stat-card__label">Avg. days to pay</p><p class="stat-card__value">9.6</p><p class="stat-card__delta stat-card__delta--up">↓ 3 days faster</p></div>
+        </div>
+
+        <div class="panel-row">
+          <div class="panel">
+            <div class="panel__head"><h3>Recent entries</h3></div>
+            <ul class="entry-list" id="entryList"></ul>
+          </div>
+          <div class="panel panel--narrow">
+            <div class="panel__head"><h3>Due this week</h3></div>
+            <ul class="due-list" id="dueList"></ul>
+          </div>
+        </div>
+
+        <div class="panel-row">
+          <div class="panel">
+            <div class="panel__head panel__head--split"><h3>Tasks</h3><button class="btn btn--outline btn--sm" id="addTaskBtn">+ Add task</button></div>
+            <ul class="task-list" id="taskList"></ul>
+          </div>
+          <div class="panel panel--narrow">
+            <div class="panel__head"><h3>Team activity</h3></div>
+            <ul class="timeline" id="teamActivity"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRM -->
+      <section class="view" data-view="crm">
+        <div class="view__toolbar view__toolbar--wrap">
+          <input type="search" id="crmSearch" class="input" placeholder="Search clients, contact, or owner…" />
+          <div class="segmented" id="crmStageFilter">
+            <button class="segmented__btn is-active" data-stage="all">All</button>
+            <button class="segmented__btn" data-stage="lead">Lead</button>
+            <button class="segmented__btn" data-stage="active">Active</button>
+            <button class="segmented__btn" data-stage="churn">At risk</button>
+          </div>
+          <button class="btn btn--primary btn--sm" id="addCustomerBtn">+ New client</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="crmTable">
+            <thead><tr><th>Account</th><th>Contact</th><th>Stage</th><th>Owner</th><th>Last touch</th><th>Lifetime value</th></tr></thead>
+            <tbody id="crmTableBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Click any row to open the full client profile.</p>
+      </section>
+
+      <!-- PIPELINE -->
+      <section class="view" data-view="pipeline">
+        <div class="view__toolbar">
+          <p class="pipeline-total" id="pipelineTotal">—</p>
+          <button class="btn btn--primary btn--sm" id="addDealBtn">+ New deal</button>
+        </div>
+        <div class="kanban" id="kanbanBoard"></div>
+      </section>
+
+      <!-- BILLING -->
+      <section class="view" data-view="billing">
+        <div class="stat-row stat-row--billing">
+          <div class="stat-card"><p class="stat-card__label">Total invoiced</p><p class="stat-card__value" id="billTotalInvoiced">—</p></div>
+          <div class="stat-card"><p class="stat-card__label">Collected</p><p class="stat-card__value" id="billTotalPaid">—</p></div>
+          <div class="stat-card"><p class="stat-card__label">Pending</p><p class="stat-card__value" id="billTotalPending">—</p></div>
+          <div class="stat-card"><p class="stat-card__label">Overdue</p><p class="stat-card__value" id="billTotalOverdue">—</p></div>
+        </div>
+        <div class="view__toolbar">
+          <div class="segmented" id="billingFilter">
+            <button class="segmented__btn is-active" data-filter="all">All</button>
+            <button class="segmented__btn" data-filter="paid">Paid</button>
+            <button class="segmented__btn" data-filter="pending">Pending</button>
+            <button class="segmented__btn" data-filter="overdue">Overdue</button>
+          </div>
+          <button class="btn btn--primary btn--sm" id="newInvoiceBtn">+ New invoice</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--ledger" id="billingTable">
+            <thead><tr><th>Invoice</th><th>Client</th><th>Issued</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="billingTableBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Click any invoice to view line items and mark as paid.</p>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="view" data-view="reports">
+        <div class="panel-row panel-row--reports">
+          <div class="panel">
+            <div class="panel__head"><h3>Revenue, last 6 months</h3></div>
+            <div class="bar-chart" id="revenueChart"></div>
+          </div>
+          <div class="panel panel--narrow">
+            <div class="panel__head"><h3>Payment methods</h3></div>
+            <ul class="method-list" id="paymentMethods"></ul>
+          </div>
+        </div>
+        <div class="panel-row">
+          <div class="panel">
+            <div class="panel__head"><h3>Top accounts by lifetime value</h3></div>
+            <ul class="rank-list" id="topAccounts"></ul>
+          </div>
+          <div class="panel panel--narrow">
+            <div class="panel__head"><h3>Pipeline by stage</h3></div>
+            <ul class="rank-list" id="pipelineByStage"></ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" id="pricing">
+  <div class="pricing__head">
+    <span class="folio">Plans</span>
+    <h2>Pricing for digital enterprises</h2>
+  </div>
+  <div class="pricing__grid">
+    <div class="price-card">
+      <h3>Starter</h3>
+      <p class="price-card__price">₹0<span>/mo</span></p>
+      <p class="price-card__desc">For small agencies and freelancers.</p>
+      <ul><li>Up to 25 clients</li><li>Manual invoicing</li><li>Chat support widget</li></ul>
+      <a href="#app" class="btn btn--outline btn--block">Start free</a>
+    </div>
+    <div class="price-card price-card--featured">
+      <span class="price-card__badge">Most popular</span>
+      <h3>Enterprise</h3>
+      <p class="price-card__price">₹2,499<span>/mo</span></p>
+      <p class="price-card__desc">Full suite for growing digital teams.</p>
+      <ul><li>Unlimited clients</li><li>Recurring &amp; overdue automation</li><li>AI assistant with handoff</li><li>Team seats &amp; permissions</li></ul>
+      <a href="#app" class="btn btn--primary btn--block">Start trial</a>
+    </div>
+    <div class="price-card">
+      <h3>Custom</h3>
+      <p class="price-card__price">Tailored</p>
+      <p class="price-card__desc">For large books with audit and integration needs.</p>
+      <ul><li>SSO &amp; audit trail</li><li>Dedicated support</li><li>API access</li></ul>
+      <a href="#" class="btn btn--outline btn--block">Contact sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="brand brand--footer"><span class="brand__mark">⌘</span> Chez IT Solutions</span>
+    <p>© 2026 · Built for digital enterprises.</p>
+  </div>
+</footer>
+
+<!-- ===== CHATBOT ===== -->
+<div class="chatbot" id="chatbot">
+  <button class="chatbot__toggle" id="chatbotToggle" aria-label="Open support chat"><span class="chatbot__toggle-icon">✦</span></button>
+  <div class="chatbot__panel" id="chatbotPanel">
+    <div class="chatbot__head">
+      <div><p class="chatbot__title">Chez Assistant</p><p class="chatbot__status"><span class="dot"></span> Online</p></div>
+      <button class="chatbot__close" id="chatbotClose" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chatbot__body" id="chatbotBody">
+      <div class="msg msg--bot">Hi, I'm the Chez Assistant. Ask about overdue invoices, clients, or pipeline. Try “what's overdue?”</div>
+    </div>
+    <div class="chatbot__quick" id="chatbotQuick">
+      <button class="chip" data-q="What's overdue?">What's overdue?</button>
+      <button class="chip" data-q="Add a client">Add a client</button>
+      <button class="chip" data-q="Talk to a human">Talk to a human</button>
+    </div>
+    <form class="chatbot__input-row" id="chatbotForm">
+      <input type="text" id="chatbotInput" class="input" placeholder="Type a message…" autocomplete="off" />
+      <button type="submit" class="btn btn--primary btn--sm">Send</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== CUSTOMER DRAWER ===== -->
+<div class="drawer" id="customerDrawer">
+  <div class="drawer__scrim" id="drawerScrim"></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <div><p class="folio" style="margin-bottom:6px;">Client profile</p><h3 id="drawerName">—</h3></div>
+      <button class="chatbot__close" id="drawerClose" aria-label="Close profile">✕</button>
+    </div>
+    <div class="drawer__body">
+      <div class="drawer__meta">
+        <div><p class="drawer__meta-label">Contact</p><p id="drawerContact">—</p></div>
+        <div><p class="drawer__meta-label">Owner</p><p id="drawerOwner">—</p></div>
+        <div><p class="drawer__meta-label">Stage</p><p id="drawerStage">—</p></div>
+        <div><p class="drawer__meta-label">Lifetime value</p><p id="drawerLtv">—</p></div>
+      </div>
+      <div class="drawer__section"><h4>Invoices on file</h4><ul class="mini-list" id="drawerInvoices"></ul></div>
+      <div class="drawer__section"><h4>Activity</h4><ul class="timeline" id="drawerActivity"></ul></div>
+      <div class="drawer__section"><h4>Notes</h4><ul class="mini-list" id="drawerNotes"></ul><form class="drawer__note-form" id="drawerNoteForm"><input type="text" id="drawerNoteInput" class="input" placeholder="Add a note about this account…" /><button type="submit" class="btn btn--outline btn--sm">Add</button></form></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INVOICE DRAWER ===== -->
+<div class="drawer" id="invoiceDrawer">
+  <div class="drawer__scrim" id="invoiceScrim"></div>
+  <div class="drawer__panel drawer__panel--narrow">
+    <div class="drawer__head">
+      <div><p class="folio" style="margin-bottom:6px;">Invoice</p><h3 id="invDrawerId">—</h3></div>
+      <button class="chatbot__close" id="invoiceClose" aria-label="Close invoice">✕</button>
+    </div>
+    <div class="drawer__body">
+      <div class="drawer__meta">
+        <div><p class="drawer__meta-label">Billed to</p><p id="invDrawerCustomer">—</p></div>
+        <div><p class="drawer__meta-label">Status</p><p id="invDrawerStatus">—</p></div>
+        <div><p class="drawer__meta-label">Issued</p><p id="invDrawerIssued">—</p></div>
+        <div><p class="drawer__meta-label">Due</p><p id="invDrawerDue">—</p></div>
+      </div>
+      <div class="drawer__section"><h4>Line items</h4><table class="line-items" id="invDrawerLines"><tbody></tbody></table><div class="line-items__totals" id="invDrawerTotals"></div></div>
+      <div class="drawer__section drawer__actions"><button class="btn btn--primary btn--sm" id="markPaidBtn">Mark as paid</button><button class="btn btn--outline btn--sm" id="sendReminderBtn">Send reminder</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     SAMPLE DATA
+     ============================================================ */
+  const customers = [
+    { id:"c1", name:"Meridian Textiles", contact:"Ravi Shankar", email:"ravi@meridiantex.in", stage:"active", owner:"Samir K.", lastTouch:"2 days ago", ltv:186400, notes:["Prefers quarterly invoicing."], activity:[{who:"Samir K.",what:"Logged a call — discussed renewal terms"},{who:"System",what:"Payment received for INV-1042"}] },
+    { id:"c2", name:"Bluewave Logistics", contact:"Priya Nair", email:"priya@bluewave.co", stage:"lead", owner:"Dev M.", lastTouch:"Today", ltv:42000, notes:["Came via chatbot."], activity:[{who:"Dev M.",what:"New lead added"}] },
+    { id:"c3", name:"Solstice Interiors", contact:"Karan Mehta", email:"karan@solsticeinteriors.com", stage:"active", owner:"Samir K.", lastTouch:"5 days ago", ltv:268900, notes:["Asked for discount — approved 8%."], activity:[{who:"Samir K.",what:"Invoice INV-1044 overdue"}] },
+    { id:"c4", name:"Orchard & Co.", contact:"Fatima Sheikh", email:"fatima@orchardco.in", stage:"churn", owner:"Dev M.", lastTouch:"3 weeks ago", ltv:91200, notes:["Budget cuts. Revisit Q3."], activity:[{who:"System",what:"Invoice INV-1046 overdue"},{who:"Dev M.",what:"Voicemail left"}] },
+    { id:"c5", name:"Northgate Retail", contact:"Suresh Iyer", email:"suresh@northgateretail.com", stage:"active", owner:"Samir K.", lastTouch:"Yesterday", ltv:341000, notes:["Largest account."], activity:[{who:"System",what:"Invoice INV-1043 raised"}] },
+    { id:"c6", name:"Vantage Studio", contact:"Meera Pillai", email:"meera@vantagestudio.design", stage:"lead", owner:"Dev M.", lastTouch:"1 week ago", ltv:18500, notes:["Interested in Enterprise plan."], activity:[{who:"Dev M.",what:"Sent pricing deck"}] },
+    { id:"c7", name:"Coral Freight", contact:"Arjun Bose", email:"arjun@coralfreight.in", stage:"active", owner:"Samir K.", lastTouch:"4 days ago", ltv:152300, notes:[], activity:[{who:"System",what:"Invoice INV-1045 raised"}] },
+    { id:"c8", name:"Amber & Ash", contact:"Nisha Kulkarni", email:"nisha@amberash.co", stage:"lead", owner:"Samir K.", lastTouch:"3 days ago", ltv:9800, notes:["Trial started."], activity:[{who:"Samir K.",what:"Trial provisioned"}] },
+    { id:"c9", name:"Pinehill Traders", contact:"Vikram Rao", email:"vikram@pinehill.biz", stage:"active", owner:"Dev M.", lastTouch:"6 days ago", ltv:124700, notes:["Pays via NEFT."], activity:[{who:"System",what:"Payment received for INV-1041"}] },
+    { id:"c10", name:"Harbor & Kin", contact:"Divya Menon", email:"divya@harborkin.com", stage:"churn", owner:"Dev M.", lastTouch:"1 month ago", ltv:56300, notes:["Switched to in-house."], activity:[{who:"Dev M.",what:"Exit interview"}] }
+  ];
+
+  let invoices = [
+    { id:"INV-1041", customer:"Pinehill Traders", issued:"05 Jun 2026", due:"19 Jun 2026", amount:58400, status:"paid", method:"NEFT", lines:[{label:"Platform fee — June", qty:1, rate:48000},{label:"Onboarding", qty:1, rate:6000}], tax:4400 },
+    { id:"INV-1042", customer:"Meridian Textiles", issued:"12 Jun 2026", due:"26 Jun 2026", amount:48200, status:"paid", method:"UPI", lines:[{label:"Platform fee — June", qty:1, rate:42000}], tax:6200 },
+    { id:"INV-1043", customer:"Northgate Retail", issued:"15 Jun 2026", due:"29 Jun 2026", amount:112500, status:"pending", method:"Bank transfer", lines:[{label:"Platform fee — Q2", qty:1, rate:96000},{label:"Extra seats (4)", qty:4, rate:3625}], tax:2000 },
+    { id:"INV-1044", customer:"Solstice Interiors", issued:"01 Jun 2026", due:"15 Jun 2026", amount:76300, status:"overdue", method:"Card", lines:[{label:"Platform fee — June", qty:1, rate:70000}], tax:6300 },
+    { id:"INV-1045", customer:"Coral Freight", issued:"18 Jun 2026", due:"02 Jul 2026", amount:39900, status:"pending", method:"UPI", lines:[{label:"Platform fee — June", qty:1, rate:36000}], tax:3900 },
+    { id:"INV-1046", customer:"Orchard & Co.", issued:"22 May 2026", due:"05 Jun 2026", amount:91200, status:"overdue", method:"Bank transfer", lines:[{label:"Platform fee — May", qty:1, rate:84000}], tax:7200 },
+    { id:"INV-1047", customer:"Meridian Textiles", issued:"24 Jun 2026", due:"08 Jul 2026", amount:63800, status:"paid", method:"UPI", lines:[{label:"Platform fee — July (advance)", qty:1, rate:58000}], tax:5800 },
+    { id:"INV-1048", customer:"Vantage Studio", issued:"26 Jun 2026", due:"10 Jul 2026", amount:18500, status:"pending", method:"Card", lines:[{label:"Starter plan — annual", qty:1, rate:17000}], tax:1500 }
+  ];
+
+  let deals = [
+    { id:"d1", name:"Bluewave Logistics", amount:42000, owner:"Dev M.", stage:"lead" },
+    { id:"d2", name:"Vantage Studio", amount:18500, owner:"Dev M.", stage:"lead" },
+    { id:"d3", name:"Amber & Ash", amount:9800, owner:"Samir K.", stage:"lead" },
+    { id:"d4", name:"Northgate Retail — expansion", amount:64000, owner:"Samir K.", stage:"proposal" },
+    { id:"d5", name:"Coral Freight — upsell", amount:22000, owner:"Samir K.", stage:"proposal" },
+    { id:"d6", name:"Pinehill Traders — renewal", amount:124700, owner:"Dev M.", stage:"negotiation" },
+    { id:"d7", name:"Solstice Interiors — annual", amount:268900, owner:"Samir K.", stage:"won" },
+    { id:"d8", name:"Harbor & Kin", amount:30000, owner:"Dev M.", stage:"lost" }
+  ];
+
+  let tasks = [
+    { id:"t1", title:"Call Northgate Retail about INV-1043", due:"Today, 4:00 PM", done:false },
+    { id:"t2", title:"Follow up with Orchard & Co. on overdue", due:"Tomorrow", done:false },
+    { id:"t3", title:"Send renewal deck to Pinehill Traders", due:"Fri", done:false },
+    { id:"t4", title:"Onboard Amber & Ash trial", due:"Done", done:true }
+  ];
+
+  const teamActivity = [
+    { who:"Samir K.", what:"closed Solstice Interiors — annual" },
+    { who:"Dev M.", what:"added Bluewave Logistics as lead" },
+    { who:"System", what:"auto-flagged 2 overdue invoices" },
+    { who:"Samir K.", what:"logged call with Meridian Textiles" }
+  ];
+
+  const recentEntries = [
+    { who:"Northgate Retail", what:"Invoice INV-1043 raised", amt:"+₹1,12,500" },
+    { who:"Solstice Interiors", what:"Call logged — renewal", amt:"" },
+    { who:"Meridian Textiles", what:"Payment received for INV-1042", amt:"+₹48,200" },
+    { who:"Vantage Studio", what:"New lead via chatbot", amt:"" },
+    { who:"Orchard & Co.", what:"Invoice INV-1046 overdue", amt:"−₹91,200" }
+  ];
+  const dueThisWeek = [
+    { who:"Coral Freight · INV-1045", amt:"₹39,900" },
+    { who:"Northgate Retail · INV-1043", amt:"₹1,12,500" },
+    { who:"Vantage Studio · INV-1048", amt:"₹18,500" }
+  ];
+  const monthlyRevenue = [{label:"Jan",value:312000},{label:"Feb",value:298000},{label:"Mar",value:356000},{label:"Apr",value:341000},{label:"May",value:389000},{label:"Jun",value:482600}];
+  const paymentMethods = [{label:"UPI",pct:42},{label:"Bank transfer",pct:31},{label:"Card",pct:19},{label:"NEFT",pct:8}];
+  const money = n => "₹" + n.toLocaleString("en-IN");
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
+  function buildLedgerTape(){
+    const track = document.getElementById("ledgerTrack");
+    if(!track) return;
+    const lines = [["Meridian Textiles","+48,200","in"],["Bluewave Logistics","+ lead","in"],["Solstice Interiors","call logged",""],["Northgate Retail","+1,12,500","in"],["Orchard & Co.","−91,200","out"],["Coral Freight","+39,900","in"],["Vantage Studio","new lead",""],["Meridian Textiles","+63,800","in"]];
+    const makeSet = () => lines.map(([name, amt, dir]) => `<div class="tape-line"><span>${name}</span><span class="${dir==='in'?'tape-line__amt--in':dir==='out'?'tape-line__amt--out':''}">${amt}</span></div>`).join("");
+    track.innerHTML = makeSet() + makeSet();
+  }
+  function tickClock(){ const el=document.getElementById("clockTime"); if(el) el.textContent = new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}); }
+  function stageTag(stage){ const map={active:"Active",lead:"Lead",churn:"At risk"}; return `<span class="tag tag--${stage}">${map[stage]}</span>`; }
+
+  /* ============================================================
+     APP VIEW SWITCHING
+     ============================================================ */
+  function initAppNav(){
+    document.querySelectorAll(".app__nav-item").forEach(btn => {
+      btn.addEventListener("click", ()=>{
+        const target = btn.dataset.view;
+        document.querySelectorAll(".app__nav-item").forEach(b=>b.classList.toggle("is-active", b===btn));
+        document.querySelectorAll(".app__main > .view").forEach(v=>v.classList.toggle("is-active", v.dataset.view===target));
+        if(target==="pipeline") renderPipeline();
+        if(target==="reports") renderReports();
+      });
+    });
+  }
+
+  /* ============================================================
+     OVERVIEW
+     ============================================================ */
+  function renderOverview(){
+    const entryList = document.getElementById("entryList");
+    if(entryList) entryList.innerHTML = recentEntries.map(e => `<li><div><div class="entry__who">${e.who}</div><div class="entry__what">${e.what}</div></div><span class="entry__amt">${e.amt}</span></li>`).join("");
+    const dueList = document.getElementById("dueList");
+    if(dueList) dueList.innerHTML = dueThisWeek.map(d => `<li><span>${d.who}</span><span class="due__amt">${d.amt}</span></li>`).join("");
+    renderTasks();
+    const teamEl = document.getElementById("teamActivity");
+    if(teamEl) teamEl.innerHTML = teamActivity.map(a => `<li><span class="timeline__who">${a.who}</span> ${a.what}</li>`).join("");
+  }
+
+  function renderTasks(){
+    const list = document.getElementById("taskList");
+    if(!list) return;
+    list.innerHTML = tasks.map(t => `<li class="${t.done?'is-done':''}" data-task="${t.id}"><input type="checkbox" ${t.done?'checked':''} /><div><div class="task__title">${t.title}</div><span class="task__due">${t.due}</span></div></li>`).join("");
+    list.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener("change", e => {
+        const li = e.target.closest("li");
+        const task = tasks.find(t => t.id === li.dataset.task);
+        if(task){ task.done = e.target.checked; li.classList.toggle("is-done", task.done); }
+      });
+    });
+  }
+
+  /* ============================================================
+     CRM
+     ============================================================ */
+  let crmStageFilter = "all";
+  function renderCrm(filter=""){
+    const body = document.getElementById("crmTableBody");
+    if(!body) return;
+    const q = filter.trim().toLowerCase();
+    const rows = customers.filter(c => {
+      const matchQ = !q || c.name.toLowerCase().includes(q) || c.contact.toLowerCase().includes(q) || c.owner.toLowerCase().includes(q);
+      return matchQ && (crmStageFilter==="all" || c.stage===crmStageFilter);
+    });
+    body.innerHTML = rows.map(c => `<tr data-id="${c.id}" class="is-clickable"><td><div class="cell-primary">${c.name}</div></td><td>${c.contact}</td><td>${stageTag(c.stage)}</td><td>${c.owner}</td><td>${c.lastTouch}</td><td class="cell-mono">${money(c.ltv)}</td></tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-muted);padding:24px 16px;">No clients match.</td></tr>`;
+    body.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", ()=>openCustomerDrawer(tr.dataset.id)));
+  }
+
+  /* ============================================================
+     BILLING
+     ============================================================ */
+  function billingSummary(){
+    const sum = arr => arr.reduce((s,i)=>s+i.amount,0);
+    return { total:sum(invoices), paid:sum(invoices.filter(i=>i.status==="paid")), pending:sum(invoices.filter(i=>i.status==="pending")), overdue:sum(invoices.filter(i=>i.status==="overdue")) };
+  }
+  function renderBillingStats(){
+    const s = billingSummary();
+    const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=money(v); };
+    set("billTotalInvoiced",s.total); set("billTotalPaid",s.paid); set("billTotalPending",s.pending); set("billTotalOverdue",s.overdue);
+  }
+  function renderBilling(filter="all"){
+    const body = document.getElementById("billingTableBody");
+    if(!body) return;
+    const rows = invoices.filter(i => filter==="all" || i.status===filter);
+    body.innerHTML = rows.map(i => `<tr data-id="${i.id}" class="is-clickable"><td class="cell-mono cell-primary">${i.id}</td><td>${i.customer}</td><td>${i.issued}</td><td>${i.due}</td><td class="cell-mono">${money(i.amount)}</td><td><span class="status status--${i.status}">${i.status[0].toUpperCase()+i.status.slice(1)}</span></td></tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-muted);padding:24px 16px;">Nothing here.</td></tr>`;
+    body.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", ()=>openInvoiceDrawer(tr.dataset.id)));
+    renderBillingStats();
+  }
+
+  /* ============================================================
+     PIPELINE
+     ============================================================ */
+  const stageLabels = { lead:"Lead", proposal:"Proposal", negotiation:"Negotiation", won:"Won", lost:"Lost" };
+  const kanbanStages = ["lead","proposal","negotiation","won"];
+
+  function renderPipeline(){
+    const board = document.getElementById("kanbanBoard");
+    if(!board) return;
+    board.innerHTML = kanbanStages.map(stage => {
+      const cards = deals.filter(d => d.stage === stage);
+      return `<div class="kanban__col" data-stage="${stage}"><div class="kanban__col-head"><span>${stageLabels[stage]}</span><span class="kanban__count">${cards.length}</span></div><div class="kanban__cards" data-stage="${stage}">${cards.map(d => `<div class="kanban__card" draggable="true" data-id="${d.id}"><div class="kanban__card-name">${d.name}</div><div class="kanban__card-amt">${money(d.amount)}</div><div class="kanban__card-owner">${d.owner}</div></div>`).join("")}</div></div>`;
+    }).join("");
+    const openTotal = deals.filter(d => d.stage!=="lost" && d.stage!=="won").reduce((s,d)=>s+d.amount,0);
+    document.getElementById("pipelineTotal").innerHTML = `Open pipeline: <strong>${money(openTotal)}</strong>`;
+    initDragAndDrop();
+  }
+  function initDragAndDrop(){
+    document.querySelectorAll(".kanban__card").forEach(card => {
+      card.addEventListener("dragstart", ()=>card.classList.add("is-dragging"));
+      card.addEventListener("dragend", ()=>card.classList.remove("is-dragging"));
+    });
+    document.querySelectorAll(".kanban__col").forEach(col => {
+      col.addEventListener("dragover", e=>{ e.preventDefault(); col.classList.add("is-dragover"); });
+      col.addEventListener("dragleave", ()=>col.classList.remove("is-dragover"));
+      col.addEventListener("drop", e=>{
+        e.preventDefault(); col.classList.remove("is-dragover");
+        const dragging = document.querySelector(".kanban__card.is-dragging");
+        if(!dragging) return;
+        const deal = deals.find(d => d.id === dragging.dataset.id);
+        if(deal) deal.stage = col.dataset.stage;
+        renderPipeline();
+      });
+    });
+  }
+
+  /* ============================================================
+     REPORTS
+     ============================================================ */
+  function renderReports(){
+    const chart = document.getElementById("revenueChart");
+    if(chart){
+      const max = Math.max(...monthlyRevenue.map(m=>m.value));
+      chart.innerHTML = monthlyRevenue.map(m => `<div class="bar-chart__col"><span class="bar-chart__value">${money(m.value)}</span><div class="bar-chart__bar" style="height:${Math.round((m.value/max)*100)}%"></div><span class="bar-chart__label">${m.label}</span></div>`).join("");
+    }
+    const methods = document.getElementById("paymentMethods");
+    if(methods) methods.innerHTML = paymentMethods.map(m => `<li><span>${m.label}</span><span class="method__bar-track"><span class="method__bar-fill" style="width:${m.pct}%"></span></span><span>${m.pct}%</span></li>`).join("");
+    const top = document.getElementById("topAccounts");
+    if(top){
+      const ranked = [...customers].sort((a,b)=>b.ltv-a.ltv).slice(0,6);
+      top.innerHTML = ranked.map((c,idx) => `<li><span><span class="rank__idx">${String(idx+1).padStart(2,"0")}</span>${c.name}</span><span class="rank__amt">${money(c.ltv)}</span></li>`).join("");
+    }
+    const byStage = document.getElementById("pipelineByStage");
+    if(byStage){
+      const stages = ["lead","proposal","negotiation","won","lost"];
+      byStage.innerHTML = stages.map(s => {
+        const total = deals.filter(d=>d.stage===s).reduce((sum,d)=>sum+d.amount,0);
+        return `<li><span>${stageLabels[s]}</span><span class="rank__amt">${money(total)}</span></li>`;
+      }).join("");
+    }
+  }
+
+  /* ============================================================
+     CUSTOMER DRAWER
+     ============================================================ */
+  function openCustomerDrawer(id){
+    const c = customers.find(x=>x.id===id);
+    if(!c) return;
+    document.getElementById("drawerName").textContent = c.name;
+    document.getElementById("drawerContact").textContent = `${c.contact}${c.email?" · "+c.email:""}`;
+    document.getElementById("drawerOwner").textContent = c.owner;
+    document.getElementById("drawerStage").innerHTML = stageTag(c.stage);
+    document.getElementById("drawerLtv").textContent = money(c.ltv);
+    const custInvoices = invoices.filter(i=>i.customer===c.name);
+    document.getElementById("drawerInvoices").innerHTML = custInvoices.length ? custInvoices.map(i=>`<li><span class="mini-list__primary">${i.id}</span><span>${money(i.amount)} · ${i.status}</span></li>`).join("") : `<li>No invoices on file.</li>`;
+    document.getElementById("drawerActivity").innerHTML = c.activity.length ? c.activity.map(a=>`<li><span class="timeline__who">${a.who}</span> ${a.what}</li>`).join("") : `<li>No activity yet.</li>`;
+    renderDrawerNotes(c);
+    document.getElementById("customerDrawer").classList.add("is-open");
+    document.getElementById("customerDrawer").dataset.activeId = id;
+  }
+  function renderDrawerNotes(c){
+    document.getElementById("drawerNotes").innerHTML = c.notes.length ? c.notes.map(n=>`<li>${n}</li>`).join("") : `<li>No notes yet.</li>`;
+  }
+  function closeCustomerDrawer(){ document.getElementById("customerDrawer").classList.remove("is-open"); }
+  function initCustomerDrawer(){
+    document.getElementById("drawerScrim").addEventListener("click", closeCustomerDrawer);
+    document.getElementById("drawerClose").addEventListener("click", closeCustomerDrawer);
+    document.getElementById("drawerNoteForm").addEventListener("submit", e=>{
+      e.preventDefault();
+      const input = document.getElementById("drawerNoteInput");
+      const text = input.value.trim();
+      if(!text) return;
+      const id = document.getElementById("customerDrawer").dataset.activeId;
+      const c = customers.find(x=>x.id===id);
+      if(c){ c.notes.unshift(text); renderDrawerNotes(c); }
+      input.value="";
+    });
+  }
+
+  /* ============================================================
+     INVOICE DRAWER
+     ============================================================ */
+  function openInvoiceDrawer(id){
+    const inv = invoices.find(x=>x.id===id);
+    if(!inv) return;
+    document.getElementById("invDrawerId").textContent = inv.id;
+    document.getElementById("invDrawerCustomer").textContent = inv.customer;
+    document.getElementById("invDrawerStatus").innerHTML = `<span class="status status--${inv.status}">${inv.status[0].toUpperCase()+inv.status.slice(1)}</span>`;
+    document.getElementById("invDrawerIssued").textContent = inv.issued;
+    document.getElementById("invDrawerDue").textContent = inv.due;
+    const subtotal = inv.lines.reduce((s,l)=>s+l.qty*l.rate,0);
+    document.querySelector("#invDrawerLines tbody").innerHTML = inv.lines.map(l => `<tr><td>${l.label} ${l.qty>1?`× ${l.qty}`:""}</td><td>${money(l.qty*l.rate)}</td></tr>`).join("");
+    document.getElementById("invDrawerTotals").innerHTML = `<div class="total-row"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="total-row"><span>Tax</span><span>${money(inv.tax)}</span></div><div class="total-row grand"><span>Total</span><span>${money(inv.amount)}</span></div>`;
+    const paidBtn = document.getElementById("markPaidBtn");
+    paidBtn.disabled = inv.status==="paid";
+    paidBtn.textContent = inv.status==="paid" ? "Already paid" : "Mark as paid";
+    document.getElementById("invoiceDrawer").classList.add("is-open");
+    document.getElementById("invoiceDrawer").dataset.activeId = id;
+  }
+  function closeInvoiceDrawer(){ document.getElementById("invoiceDrawer").classList.remove("is-open"); }
+  function initInvoiceDrawer(){
+    document.getElementById("invoiceScrim").addEventListener("click", closeInvoiceDrawer);
+    document.getElementById("invoiceClose").addEventListener("click", closeInvoiceDrawer);
+    document.getElementById("markPaidBtn").addEventListener("click", ()=>{
+      const id = document.getElementById("invoiceDrawer").dataset.activeId;
+      const inv = invoices.find(x=>x.id===id);
+      if(inv && inv.status!=="paid"){ inv.status="paid"; openInvoiceDrawer(id); const activeFilter = document.querySelector("#billingFilter .segmented__btn.is-active"); renderBilling(activeFilter?activeFilter.dataset.filter:"all"); }
+    });
+    document.getElementById("sendReminderBtn").addEventListener("click", ()=>alert("Reminder queued — this is a demo."));
+  }
+
+  /* ============================================================
+     CHATBOT
+     ============================================================ */
+  function initChatbot(){
+    const widget = document.getElementById("chatbot");
+    const toggle = document.getElementById("chatbotToggle");
+    const closeBtn = document.getElementById("chatbotClose");
+    const body = document.getElementById("chatbotBody");
+    const form = document.getElementById("chatbotForm");
+    const input = document.getElementById("chatbotInput");
+    const quick = document.getElementById("chatbotQuick");
+
+    const addMsg = (text, from="bot") => { const div=document.createElement("div"); div.className=`msg msg--${from}`; div.textContent=text; body.appendChild(div); body.scrollTop=body.scrollHeight; };
+    const respond = (raw) => {
+      const q = raw.toLowerCase();
+      if(q.includes("overdue")){
+        const overdue = invoices.filter(i=>i.status==="overdue");
+        if(!overdue.length) return "Nothing overdue — clean book.";
+        return `${overdue.length} invoice(s) overdue: ${overdue.map(i=>i.id+" ("+i.customer+", "+money(i.amount)+")").join("; ")}.`;
+      }
+      if(q.includes("add") && q.includes("client")) return "Head to CRM → “+ New client” to add.";
+      if(q.includes("human") || q.includes("agent")) return "Opening a ticket — support will follow up.";
+      if(q.includes("pipeline") || q.includes("deal")){
+        const open = deals.filter(d=>d.stage!=="won"&&d.stage!=="lost").reduce((s,d)=>s+d.amount,0);
+        return `Open pipeline worth ${money(open)} across ${deals.filter(d=>d.stage!=="won"&&d.stage!=="lost").length} deals.`;
+      }
+      if(q.includes("invoice")) return "Check the Billing tab. Ask “what's overdue?” for a quick summary.";
+      if(q.includes("balance")||q.includes("outstanding")){ const s=billingSummary(); return `Outstanding balance ${money(s.pending+s.overdue)} — ${money(s.overdue)} overdue.`; }
+      if(q.includes("hi")||q.includes("hello")||q.includes("hey")) return "Hello! Ask about invoices, clients, or pipeline.";
+      if(q.includes("thank")) return "Anytime — that's what we're here for.";
+      return "I noted that. Try a quick reply below for common questions.";
+    };
+    const send = (text) => { if(!text.trim()) return; addMsg(text,"user"); input.value=""; setTimeout(()=>addMsg(respond(text),"bot"), 420); };
+    toggle.addEventListener("click", ()=>{ widget.classList.toggle("is-open"); if(widget.classList.contains("is-open")) input.focus(); });
+    closeBtn.addEventListener("click", ()=>widget.classList.remove("is-open"));
+    form.addEventListener("submit", e=>{ e.preventDefault(); send(input.value); });
+    quick.addEventListener("click", e=>{ const btn=e.target.closest(".chip"); if(btn) send(btn.dataset.q); });
+  }
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  document.addEventListener("DOMContentLoaded", ()=>{
+    buildLedgerTape();
+    tickClock(); setInterval(tickClock, 30000);
+    initAppNav();
+    renderOverview();
+    renderCrm(); renderBilling();
+    initCustomerDrawer();
+    initInvoiceDrawer();
+    renderPipeline();
+    renderReports();
+    initChatbot();
+
+    // CRM extra: add client
+    document.getElementById("addCustomerBtn").addEventListener("click", ()=>{
+      const name = prompt("Company name for the new client?");
+      if(!name) return;
+      const id = "c"+(customers.length+1)+Date.now().toString().slice(-3);
+      customers.unshift({ id, name, contact:"—", email:"", stage:"lead", owner:"You", lastTouch:"Just now", ltv:0, notes:[], activity:[{who:"You",what:"Account created"}] });
+      renderCrm(document.getElementById("crmSearch").value);
+    });
+
+    // Billing: new invoice
+    document.getElementById("newInvoiceBtn").addEventListener("click", ()=>{
+      const customer = prompt("Invoice for which client?");
+      if(!customer) return;
+      const amount = Number(prompt("Amount (₹)?","10000")) || 0;
+      const id = "INV-"+(1048+invoices.length+1);
+      invoices.unshift({ id, customer, issued:"Today", due:"In 14 days", amount, status:"pending", method:"—", lines:[{label:"Custom charge",qty:1,rate:amount}], tax:0 });
+      const activeFilter = document.querySelector("#billingFilter .segmented__btn.is-active");
+      renderBilling(activeFilter?activeFilter.dataset.filter:"all");
+    });
+
+    // Pipeline: add deal
+    document.getElementById("addDealBtn").addEventListener("click", ()=>{
+      const name = prompt("Deal name?");
+      if(!name) return;
+      const amount = Number(prompt("Deal value (₹)?","20000")) || 0;
+      deals.unshift({ id:"d"+Date.now(), name, amount, owner:"You", stage:"lead" });
+      renderPipeline();
+    });
+
+    // Add task
+    document.getElementById("addTaskBtn").addEventListener("click", ()=>{
+      const title = prompt("Task title?");
+      if(!title) return;
+      tasks.unshift({ id:"t"+Date.now(), title, due:"Today", done:false });
+      renderTasks();
+    });
+
+    // CRM search + stage filter
+    document.getElementById("crmSearch").addEventListener("input", ()=>renderCrm(document.getElementById("crmSearch").value));
+    document.querySelectorAll("#crmStageFilter .segmented__btn").forEach(btn => {
+      btn.addEventListener("click", ()=>{
+        document.querySelectorAll("#crmStageFilter .segmented__btn").forEach(b=>b.classList.toggle("is-active", b===btn));
+        crmStageFilter = btn.dataset.stage;
+        renderCrm(document.getElementById("crmSearch").value);
+      });
+    });
+
+    // Billing filter
+    document.querySelectorAll("#billingFilter .segmented__btn").forEach(btn => {
+      btn.addEventListener("click", ()=>{
+        document.querySelectorAll("#billingFilter .segmented__btn").forEach(b=>b.classList.toggle("is-active", b===btn));
+        renderBilling(btn.dataset.filter);
+      });
+    });
+  });
+</script>
+</body>
+</html>
